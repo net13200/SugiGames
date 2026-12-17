@@ -146,14 +146,15 @@
           <span class="tag">Board game</span><span class="tag tag--lang">English · <span lang="he">עברית</span></span>
         </div>
       </a></li>
-      <li><a class="card" href="https://net13200.github.io/Six-Sided-Knight/">
+      <li><div class="card">
         <img src="icons/six-sided-knight.png" alt="" width="72" height="72" loading="lazy" />
         <div class="card-body">
-          <h3>Six Sided Knight</h3>
+          <h3><a class="card-link" href="https://net13200.github.io/Six-Sided-Knight/">Six Sided Knight</a></h3>
           <p>You're a rolling die in a dungeon. The face you land on is the one that acts.</p>
           <span class="tag">Puzzle adventure</span>
+          <p class="card-actions"><button type="button" class="watch-btn" data-video="videos/six-sided-knight.mp4" data-poster="videos/six-sided-knight-poster.jpg" data-cta="Play it">▶&#xFE0E; Watch</button></p>
         </div>
-      </a></li>
+      </div></li>
       <li><a class="card" href="https://net13200.github.io/Pacosaco-fanmade/">
         <img src="icons/dancing-chess.png" alt="" width="72" height="72" loading="lazy" />
         <div class="card-body">
@@ -229,14 +230,15 @@
       <p>Handy helpers for trips abroad.</p>
     </div>
     <ul class="cards">
-      <li><a class="card" href="https://net13200.github.io/ry-gae/">
+      <li><div class="card">
         <img src="icons/ryogae.png" alt="" width="72" height="72" loading="lazy" />
         <div class="card-body">
-          <h3>ry<span class="glyph-fix">ō</span>gae <span lang="ja">両替</span></h3>
+          <h3><a class="card-link" href="https://net13200.github.io/ry-gae/">ry<span class="glyph-fix">ō</span>gae <span lang="ja">両替</span></a></h3>
           <p>Currency converter for shekels, dollars, euros, pounds, Singapore dollars, Thai baht, won and yen. Point the camera at a price, freeze a menu to find every price, or paste copied text — even kanji numbers like 三〇八〇円.</p>
           <span class="tag">Currency converter</span>
+          <p class="card-actions"><button type="button" class="watch-btn" data-video="videos/ryogae.mp4" data-poster="videos/ryogae-poster.jpg" data-cta="Open it">▶&#xFE0E; Watch</button></p>
         </div>
-      </a></li>
+      </div></li>
       <li><a class="card" href="https://net13200.github.io/SugiTalk/">
         <img src="icons/sugitalk.png" alt="" width="72" height="72" loading="lazy" />
         <div class="card-body">
@@ -254,7 +256,17 @@
   </footer>
 </main>
 
+<dialog class="video-dialog" id="video-dialog" aria-labelledby="video-title">
+  <div class="video-head">
+    <h2 id="video-title"></h2>
+    <button type="button" class="video-close" aria-label="Close">✕</button>
+  </div>
+  <video id="video-player" muted loop playsinline preload="none" width="576" height="720"></video>
+  <a class="video-play" id="video-play" href="#"></a>
+</dialog>
+
 <script src="splash.js"></script>
 <script src="share.js"></script>
+<script src="video.js"></script>
 </body>
 </html>

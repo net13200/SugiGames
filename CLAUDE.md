@@ -4,3 +4,6 @@ Static portal, no build step: `index.html`, `style.css`, `icons/`. To add a game
 
 ## Workflow
 - Work on a branch, open a PR, and merge it yourself (squash) once checks pass. Don't wait for approval.
+
+## Video demos
+Optional short silent clips live in `videos/` (`<name>.mp4` 576x720 H.264, no audio, plus `<name>-poster.jpg`). To give a card a "▶ Watch" button, use the title-link card pattern (`div.card` + `a.card-link` in the h3) and add `<p class="card-actions"><button type="button" class="watch-btn" data-video="videos/<name>.mp4" data-poster="videos/<name>-poster.jpg" data-cta="Play it">▶&#xFE0E; Watch</button></p>`. `video.js` opens it in a dialog and loads the video only then.

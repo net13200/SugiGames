@@ -299,3 +299,80 @@ html { scroll-behavior: smooth; }
 
 /* Baloo 2 draws ō with its macron over the next letter; borrow the system font for that one glyph. */
 .glyph-fix { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* ---------- Video demos ---------- */
+
+.watch-btn {
+  position: relative;
+  z-index: 2;
+  padding: 6px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.watch-btn:hover { background: var(--accent); color: #fff; }
+.watch-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.video-dialog {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 14px;
+  border: 0;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgba(58, 46, 92, 0.35);
+  overflow: auto;
+}
+.video-dialog::backdrop { background: rgba(58, 46, 92, 0.55); }
+.video-dialog[open] { animation: video-pop 0.2s ease; }
+@keyframes video-pop { from { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .video-dialog[open] { animation: none; } }
+.video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 4px 10px;
+}
+.video-head h2 { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+.video-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.video-close:focus-visible, .video-play:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+#video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background: #1d1830;
+}
+.video-play {
+  display: block;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  text-decoration: none;
+}
+.video-play:hover { filter: brightness(1.06); }
