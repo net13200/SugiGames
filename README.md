@@ -4,7 +4,7 @@ The home page for the Sugi family of games, sharing the "Sugi" (杉, Japanese fo
 
 It opens with the kanji-painting splash animation, then shows a portal with every game, grouped into five categories:
 
-- **For little ones** (ages 3–5): SugiPaint, Tune Town, אחת שתיים שלוש
+- **For little ones** (ages 3–5): SugiPaint, Tune Town, אחת שתיים שלוש, קטנטנים
 - **School skills** (grades 1–2): אלף, אינסוף, חשבון, המילה הסודית
 - **Puzzles & strategy**: Sugi Chess, Six Sided Knight, Dancing Chess, Quiver, Ultimate Tic-Tac-Toe (vs computer, 2 players or online)
 - **Game night**: Commander Tracker (web app, plus an Android APK from its latest GitHub release), Kingdom Ledger (a Kingdom Legacy: Feudal Kingdom companion), Avalon (the hidden-role party game, one phone per player), Apocalypse Dragon Trainer (rules lessons and quizzes for the Mage Knight expansion)
