@@ -376,3 +376,103 @@ html { scroll-behavior: smooth; }
   text-decoration: none;
 }
 .video-play:hover { filter: brightness(1.06); }
+
+/* ---------- Trailer intro (first visit) ---------- */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #3a2e5c 0%, #1b1530 75%);
+  transition: opacity 0.5s ease;
+}
+#intro[hidden] { display: none; }
+#intro.is-hidden { opacity: 0; pointer-events: none; }
+html.intro-open { overflow: hidden; }
+
+#intro-video {
+  width: min(100vw, 80vh);
+  width: min(100vw, 80dvh);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: #fbf1df;
+}
+@media (min-aspect-ratio: 3 / 4) {
+  #intro-video {
+    width: min(100vw, 74vh);
+    width: min(100vw, 74dvh);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.intro-sound,
+.intro-skip {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(58, 46, 92, 0.22);
+}
+.intro-sound {
+  left: calc(18px + env(safe-area-inset-left));
+  background: var(--leaf);
+  color: #fff;
+}
+.intro-sound .wave { display: none; }
+.intro-sound.is-on .wave { display: inline; }
+.intro-sound.is-on .mute { display: none; }
+.intro-sound.is-on { background: rgba(255, 255, 255, 0.92); color: var(--ink); }
+.intro-skip {
+  right: calc(18px + env(safe-area-inset-right));
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+}
+.intro-skip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.intro-sound:focus-visible,
+.intro-skip:focus-visible,
+.trailer-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* "▶ Trailer" in the header, opposite the Share button */
+.trailer-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px 8px 13px;
+  border: 2px solid var(--leaf);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--leaf);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.trailer-btn:hover { transform: translateY(-2px); }
+.trailer-btn:active { transform: scale(0.96); }

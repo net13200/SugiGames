@@ -19,6 +19,15 @@
 </head>
 <body>
 
+<div id="intro" hidden>
+  <video id="intro-video" data-src="videos/trailer.mp4" playsinline preload="none" width="576" height="720" aria-label="SugiGames trailer"></video>
+  <button type="button" class="intro-sound" id="intro-sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg>
+    <span class="intro-sound-label">Tap for sound</span>
+  </button>
+  <button type="button" class="intro-skip" id="intro-skip">Skip <span aria-hidden="true">→</span></button>
+</div>
+
 <div id="splash" role="status" aria-label="SugiGames is loading">
   <svg id="kanji-svg" viewBox="0 0 100 100" width="160" height="160" aria-hidden="true">
     <defs>
@@ -52,6 +61,10 @@
     <button type="button" class="share-btn" id="share-btn" aria-label="Share SugiGames">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
       <span class="share-label">Share</span>
+    </button>
+    <button type="button" class="trailer-btn" id="trailer-btn" aria-label="Watch the SugiGames trailer">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>
+      <span class="trailer-label">Trailer</span>
     </button>
     <p class="share-toast" id="share-toast" role="status" aria-live="polite"></p>
     <img class="brand-icon" src="icon.svg" alt="" width="88" height="88" />
@@ -297,6 +310,7 @@
   <a class="video-play" id="video-play" href="#"></a>
 </dialog>
 
+<script src="intro.js"></script>
 <script src="splash.js"></script>
 <script src="share.js"></script>
 <script src="video.js"></script>
