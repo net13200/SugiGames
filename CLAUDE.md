@@ -7,3 +7,6 @@ Static portal, no build step: `index.html`, `style.css`, `icons/`. To add a game
 
 ## Video demos
 Optional short silent clips live in `videos/` (`<name>.mp4` 576x720 H.264, no audio, plus `<name>-poster.jpg`). To give a card a "▶ Watch" button, use the title-link card pattern (`div.card` + `a.card-link` in the h3) and add `<p class="card-actions"><button type="button" class="watch-btn" data-video="videos/<name>.mp4" data-poster="videos/<name>-poster.jpg" data-cta="Play it">▶&#xFE0E; Watch</button></p>`. `video.js` opens it in a dialog and loads the video only then.
+
+## Trailer intro
+`videos/trailer.mp4` (576x720, with music) plays full screen on a visitor's first visit, in place of the splash (`intro.js`; remembered in localStorage `sugigames-intro-seen`; skipped for reduced motion and Save-Data). Skip appears after 3 s; "▶ Trailer" in the header replays it with sound. To refresh it after adding games, rebuild the trailer and replace the file.
