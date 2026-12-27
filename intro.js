@@ -9,7 +9,7 @@
   const skip = document.getElementById("intro-skip");
   const sound = document.getElementById("intro-sound");
   const replay = document.getElementById("trailer-btn");
-  const KEY = "sugigames-intro-seen";
+  const KEY = "sugigames-intro-seen-2"; // bump the number when a new trailer should play once for everyone
   let skipTimer = 0;
 
   function seen() {
@@ -29,7 +29,11 @@
     intro.classList.remove("is-hidden");
     document.documentElement.classList.add("intro-open");
     skip.classList.remove("is-visible");
-    if (!video.getAttribute("src")) video.src = video.dataset.src;
+    // Two renders of the same flight: pick the one that fits the screen's shape.
+    const wide = window.matchMedia("(min-aspect-ratio: 1/1)").matches;
+    const src = wide ? video.dataset.srcWide : video.dataset.src;
+    if (video.getAttribute("src") !== src) video.src = src;
+    video.classList.toggle("is-wide", wide);
     video.currentTime = 0;
     video.muted = !withSound;
     updateSound();

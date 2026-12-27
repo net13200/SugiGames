@@ -1,0 +1,29 @@
+{
+ "bar": 2.0, "fps": 30, "hit": 32, "end": 35.75,
+ "lands": [
+  {"key": "little", "title": "First steps", "label": "For little ones", "acc": "#ff5e8a", "titleBar": 2, "apps": [
+    ["sugipaint", 12.3, "SugiPaint", "sugipaint", "Rainbow brushes, stickers and mirror magic"],
+    ["tune-town", 11.6, "Tune Town", "tune-town", "Animal keys, drums and sing-alongs"],
+    ["one", 6.6, "אחת שתיים שלוש", "one", "Tap each one, count out loud"],
+    ["katantanim", 19.6, "קטנטנים", "katantanim", "Twelve first skills for tiny hands"]]},
+  {"key": "school", "title": "The learning road", "label": "School skills", "acc": "#ffb052", "titleBar": 8, "apps": [
+    ["aleph", 14.8, "אלף", "aleph", "Read Hebrew, letter by letter"],
+    ["infinity", 9.3, "אינסוף", "einsof", "Math you can see and touch"],
+    ["heshbon", 15.0, "חשבון", "heshbon", "Carrying and borrowing, step by step"],
+    ["secret-word", 27.4, "המילה הסודית", "secret-word", "Guess, spell, open the treasure"]]},
+  {"key": "puzzles", "title": "Into the labyrinth", "label": "Puzzles & strategy", "acc": "#8fa0ff", "titleBar": 14, "apps": [
+    ["sugi-chess", 28.6, "Sugi Chess", "sugi-chess", "Friendly chess and legendary riddles"],
+    ["six-sided-knight", 3.4, "Six Sided Knight", "six-sided-knight", "You're the die. Roll wisely."],
+    ["dancing-chess", 15.6, "Dancing Chess", "dancing-chess", "Nothing is captured.|Pieces dance."],
+    ["quiver", 14.0, "Quiver", "quiver", "Quantum computing as a puzzle game"],
+    ["ultimate-tic-tac-toe", 14.0, "Ultimate Tic-Tac-Toe", "ultimate-tic-tac-toe", "Tic-tac-toe inside tic-tac-toe"]]},
+  {"key": "night", "title": "Gather your party", "label": "Game night", "acc": "#c79bff", "titleBar": 21, "apps": [
+    ["commander-tracker", 8.4, "Commander Tracker", "commander-tracker", "Every Commander counter|at a glance"],
+    ["kingdom-ledger", 5.2, "Kingdom Ledger", "kingdom-ledger", "Kingdom Legacy bookkeeping, done for you"],
+    ["avalon", 7.2, "Avalon", "avalon", "Hidden roles. No cards.|Just phones."],
+    ["dragon-trainer", 24.2, "Apocalypse Dragon Trainer", "apocalypse-dragon", "Master the expansion, rule by rule"]]},
+  {"key": "travel", "title": "Distant shores", "label": "Travel", "acc": "#5fe0bd", "titleBar": 27, "apps": [
+    ["ryogae", 15.6, "ryōgae", "ryogae", "Point at any price, see yours"],
+    ["sugitalk", 8.8, "SugiTalk", "sugitalk", "Japanese conversations, live in English"]]}
+ ]
+}
