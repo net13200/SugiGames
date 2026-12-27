@@ -20,7 +20,7 @@ PY
 [ "${1:-}" = prep ] && exit
 python3 music.py
 python3 -m http.server "$PORT" >/dev/null 2>&1 & SRV=$!; trap 'kill $SRV' EXIT; sleep 1
-pids=(); for o in p l; do node render.js $o 0 1072 $o-0.mp4 & pids+=($!); node render.js $o 1072 99999 $o-1.mp4 & pids+=($!); done; for p in "${pids[@]}"; do wait "$p"; done
+pids=(); for o in p l; do node render.js $o 0 1102 $o-0.mp4 & pids+=($!); node render.js $o 1102 99999 $o-1.mp4 & pids+=($!); done; for p in "${pids[@]}"; do wait "$p"; done
 for o in p l; do
   printf "file '%s'\n" $o-0.mp4 $o-1.mp4 > $o.txt; [ $o = p ] && name=portrait || name=landscape
   ffmpeg -loglevel error -y -f concat -safe 0 -i $o.txt -i score.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 27 -maxrate 2200k -bufsize 4400k -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart "$REPO/videos/trailer-$name.mp4"
