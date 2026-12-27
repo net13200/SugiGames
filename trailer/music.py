@@ -17,17 +17,17 @@ def cc(n,t0,t1,a,b,c=11):
     k=ch(n); st='A' if k<16 else 'B'; k=k if k<16 else k-16
     for i in range(25): EV[st].append((t0+(t1-t0)*i/24,-1,'cc',k,c,int(a+(b-a)*i/24)))
 CD={'F':['F2','C3','F3','A3','C4'],'C':['C2','G2','E3','G3','C4'],'Dm':['D2','A2','D3','F3','A3'],'Bb':['Bb1','F2','D3','F3','Bb3'],'Gm':['G1','D2','D3','G3','Bb3'],'A':['A1','E2','C#3','E3','A3'],'D':['D2','A2','D3','F#3','A3'],'Bm':['B1','F#2','D3','F#3','B3'],'G':['G1','D2','D3','G3','B3'],'Asus':['A1','E2','D3','E3','A3']}
-H=['Dm','Dm', 'F','C','Dm','Bb','F','C', 'Dm','Bb','F','C','Gm','A', 'Dm','C','Bb','A','Dm','Gm','A', 'Dm','Bb','F','C','Gm','A', 'D','A','Bm','G','A', 'D','G','D','D']
+H=['Dm','Dm', 'F','C','Dm','Bb','F','C', 'Dm','Bb','F','C','Dm','Gm','A', 'Dm','C','Bb','A','Dm','Gm','A', 'Dm','Bb','F','C','Gm','A', 'D','A','Bm','G','A', 'D','G','D','D']
 M={2:'F4 3 C5 3',3:'D5 2 C5 1 G4 3',4:'A4 2 F4 1 A4 3',5:'D5 3 Bb4 2 A4 1',6:'C5 3 A4 2 F4 1',7:'G4 6',
- 8:'D4 3 A4 3',9:'Bb4 2 A4 1 G4 1 F4 2',10:'C5 3 A4 2 F4 1',11:'G4 4 E4 2',12:'Bb4 2 A4 1 G4 3',13:'A4 6',
- 14:'D4 3 A4 3',15:'G4 2 E4 1 G4 3',16:'F4 2 G4 1 A4 1 F4 2',17:'E4 3 C#4 3',18:'D4 2 F4 1 A4 3',19:'Bb4 3 G4 3',20:'A4 3 C#5 3',
- 21:'D5 3 A5 3',22:'Bb5 2 A5 1 G5 1 F5 2',23:'C6 3 A5 2 F5 1',24:'G5 4 E5 2',25:'Bb5 2 A5 1 G5 3',26:'E5 3 A5 3',
- 27:'D5 3 A5 3',28:'B5 2 A5 1 E5 3',29:'F#5 2 B5 1 D6 3',30:'D6 2 B5 1 G5 3',31:'E5 2 A5 1 C#6 3',32:'D6 6',33:'B5 3 A5 3',34:'F#5 6'}
+ 8:'D4 3 A4 3',9:'Bb4 2 A4 1 G4 1 F4 2',10:'C5 3 A4 2 F4 1',11:'G4 4 E4 2',12:'F4 2 A4 1 D5 3',13:'Bb4 2 A4 1 G4 3',14:'A4 6',
+ 15:'D4 3 A4 3',16:'G4 2 E4 1 G4 3',17:'F4 2 G4 1 A4 1 F4 2',18:'E4 3 C#4 3',19:'D4 2 F4 1 A4 3',20:'Bb4 3 G4 3',21:'A4 3 C#5 3',
+ 22:'D5 3 A5 3',23:'Bb5 2 A5 1 G5 1 F5 2',24:'C6 3 A5 2 F5 1',25:'G5 4 E5 2',26:'Bb5 2 A5 1 G5 3',27:'E5 3 A5 3',
+ 28:'D5 3 A5 3',29:'B5 2 A5 1 E5 3',30:'F#5 2 B5 1 D6 3',31:'D6 2 B5 1 G5 3',32:'E5 2 A5 1 C#6 3',33:'D6 6',34:'B5 3 A5 3',35:'F#5 6'}
 def mel(b,ins,oct=0,v=90,early=0,leg=1.02):
     t=b*BAR; k=M[b].split()
     for i in range(0,len(k),2): d=int(k[i+1])*E8; note(ins,m(k[i])+12*oct,t,d*leg,v,early); t+=d
-def land(b): return -1 if b<2 else 0 if b<8 else 1 if b<14 else 2 if b<21 else 3 if b<27 else 4 if b<32 else 5
-titles={l['titleBar']:i for i,l in enumerate(P['lands'])}; stat={l['titleBar']+1+k for l in P['lands'] for k in range(len(l['apps']))}; sweeps={7,13,20,26}
+def land(b): return -1 if b<2 else 0 if b<8 else 1 if b<15 else 2 if b<22 else 3 if b<28 else 4 if b<33 else 5
+titles={l['titleBar']:i for i,l in enumerate(P['lands'])}; stat={l['titleBar']+1+k for l in P['lands'] for k in range(len(l['apps']))}; sweeps={7,14,21,27}
 for b,h in enumerate(H):
     t=b*BAR; c=[m(x) for x in CD[h]]; L=land(b); up=[x+12 for x in c[2:]]
     if L==-1:
@@ -36,7 +36,7 @@ for b,h in enumerate(H):
         if b==1: [note('harp',m(x),t+i*E8/3+BAR*.33,2,50+i*4) for i,x in enumerate(['D3','A3','D4','F4','A4','C5','F5','A5','C6','F6','A6','C7'])]
         continue
     if L==5:
-        if b==32:
+        if b==33:
             for x in ('D2','A2','D3','F#3','A3','D4'): note('brass',m(x),t,2.4*BAR,112); 
             for x in ('D2','D3'): note('tromb',m(x),t,2.2*BAR,112)
             note('tuba',m('D1')+12,t,2.2*BAR,112); note('bass',m('D1'),t,3*BAR,115); note('cello',m('D2'),t,3*BAR,110)
@@ -45,11 +45,11 @@ for b,h in enumerate(H):
             drum(49,t,112); drum(57,t+.02,96); drum(36,t,127)
             [note('harp',m(x),t+.10+i*.055,3,78) for i,x in enumerate(['D4','F#4','A4','D5','F#5','A5','D6','F#6','A6','D7'])]
             for k in (3,): note('timp',m('A1'),t+k*E8,1,90)
-        if b==33:
+        if b==34:
             for x in ('G3','B3','D4','G4','B4','D5'): note('str',m(x),t,BAR,84,.04); 
             for x in ('B3','D4','G4'): note('choir',m(x),t,BAR,82,.05); note('horn',m(x),t,BAR*.98,72,.03)
             mel(b,'str',0,92,.04); note('timp',m('D2'),t,2,64)
-        if b==34:
+        if b==35:
             for x in ('D3','A3','D4','F#4','A4','D5'): note('slow',m(x),t,1.5*BAR,80,.06)
             for x in ('A3','D4','F#4'): note('choir',m(x),t,1.4*BAR,74,.05); note('horn',m(x)-12,t,1.4*BAR,60,.03)
             [note('cel',m(x),t+i*E8,3,66) for i,x in enumerate(['D5','A5','D6','F#6','A6','D7'])]; [note('harp',m(x),t+i*E8,3,60) for i,x in enumerate(['D3','A3','D4','F#4','A4','D5'])]; note('timp',m('D2'),t,3,52); note('bass',m('D2'),t,1.5*BAR,72)
@@ -69,9 +69,9 @@ for b,h in enumerate(H):
     # melody
     if L==0: mel(b,'flute',1,86,.03); mel(b,'cel',1,52)
     if L==1: mel(b,'oboe',0,88,.03); mel(b,'str',0,74,.05); mel(b,'flute',1,70,.03)
-    if L==2: mel(b,'horn',0,98,.03); mel(b,'trem',1,62,.04); (mel(b,'tromb',-1,72,.02) if b>=18 else None)
-    if L==3: mel(b,'horn',-1,112,.03); mel(b,'trpt',-1 if b in (22,23) else -1,90,.01); mel(b,'str',0,108,.05); [note('choir',x+12,t,BAR*1.03,100,.06) for x in c[2:]]; [note('brass',x,t,BAR*.95,86) for x in c[1:4]]; note('tuba',c[0]+12 if c[0]<30 else c[0],t,BAR*.95,96)
-    if L==4: mel(b,'str',0,112,.05); mel(b,'horn',-1,104,.03); mel(b,'flute',0 if b>28 else 1,84,.03); [note('choir',x+12,t,BAR*1.03,78+(b-27)*8,.06) for x in c[2:]]; [note('brass',x,t,BAR*.95,58+(b-27)*11) for x in c[1:4]]
+    if L==2: mel(b,'horn',0,98,.03); mel(b,'trem',1,62,.04); (mel(b,'tromb',-1,72,.02) if b>=19 else None)
+    if L==3: mel(b,'horn',-1,112,.03); mel(b,'trpt',-1 if b in (23,24) else -1,90,.01); mel(b,'str',0,108,.05); [note('choir',x+12,t,BAR*1.03,100,.06) for x in c[2:]]; [note('brass',x,t,BAR*.95,86) for x in c[1:4]]; note('tuba',c[0]+12 if c[0]<30 else c[0],t,BAR*.95,96)
+    if L==4: mel(b,'str',0,112,.05); mel(b,'horn',-1,104,.03); mel(b,'flute',0 if b>29 else 1,84,.03); [note('choir',x+12,t,BAR*1.03,78+(b-28)*8,.06) for x in c[2:]]; [note('brass',x,t,BAR*.95,58+(b-28)*11) for x in c[1:4]]
     # percussion
     if L==1: [drum(54,t+k*E8,v) for k,v in ((0,44),(2,28),(3,38),(5,28))]; note('taiko',45,t,1,62); note('taiko',50,t+3*E8,1,44)
     if L==2: [note('taiko',p,t+k*E8,1,v) for k,p,v in ((0,43,100),(3,47,80),(5,50,62))]; [drum(54,t+k*E8,30+12*(k%3==0)) for k in range(6)]
@@ -80,12 +80,12 @@ for b,h in enumerate(H):
     # signposts
     if b in titles: drum(49 if L>=1 else 81,t,[60,72,84,116,100][L]); note('timp',m('D2') if L else m('F2'),t,2,[70,88,100,126,104][L]); [note('glock',up[i%3]+12+12*(i//3),t+.05+i*.07,2,58) for i in range(6)]
     if b in stat: [note('cel' if L<3 else 'glock',up[i]+12,t+.02+i*.09,1.6,64+6*(L>1)) for i in range(3)]
-    if b in sweeps or b==31:
-        n=22; v1=[0,84,96,104,112][L] if b!=31 else 126
+    if b in sweeps or b==32:
+        n=22; v1=[0,84,96,104,112][L] if b!=32 else 126
         for i in range(n): note('timp',c[0]+12 if c[0]<34 else c[0],t+BAR*.4+i*BAR*.6/n,.12,30+(v1-30)*(i/n)**1.6)
         for i in range(30): drum(59 if i%2 else 51,t+BAR*.25+i*BAR*.75/30,8+ (34 if L<3 else 58)*(i/30)**2)
         sc=sorted({(x%12) for x in c[2:]}); g=[60+12*o+x for o in range(3) for x in sc]; [note('harp',p,t+BAR*.62+i*BAR*.36/len(g),1.5,52+i*4) for i,p in enumerate(g)]
-    if b==30 or b==31: [note('trem',x+24,t,BAR,60+20*(b-30)) for x in c[2:]]
+    if b==31 or b==32: [note('trem',x+24,t,BAR,60+20*(b-31)) for x in c[2:]]
 def render(st):
     mid=mido.MidiFile(ticks_per_beat=960); tr=mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo',tempo=500000)); tk=lambda t:int(round(t*1920))
     if st=='D': tr.append(mido.Message('program_change',channel=9,program=48))
@@ -116,10 +116,10 @@ for l in P['lands']:
 for b in sweeps: add(whoosh(2.4,1.0,.12,160,1500),b*BAR-.2)
 t=ts(2.6)                                                                                                             # whale song
 for f0,f1,o,g in ((150,235,0,.07),(230,170,.55,.06),(300,420,1.0,.035)):
-    u=ts(1.5); f=f0+(f1-f0)*np.sin(u/1.5*np.pi/2)**2+6*np.sin(2*np.pi*4.5*u); ph=2*np.pi*np.cumsum(f)/SR; add((np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph))*np.sin(np.pi*u/1.5)**1.2*g,20.05*BAR+o,.1)
-t=ts(1.5); e=np.minimum(1,t/.12)*np.exp(-np.maximum(0,t-.5)*4); f=95-30*t; ph=2*np.pi*np.cumsum(f*(1+.05*rng.standard_normal(len(t)).cumsum()/np.sqrt(len(t))))/SR; add(np.tanh(3*(np.sin(ph)+.6*np.sin(2.02*ph)+.5*F(rng.standard_normal(len(t)),[120,900],'band')*(1+np.sin(2*np.pi*27*t))))*e*.11,21.08*BAR,-.2)   # dragon
-add(whoosh(1.5,.45,.22,180,1900),21.24*BAR,np.linspace(-.3,.6,int(1.5*SR)))
-add(whoosh(3.8,3.3,.13,140,3000),30.4*BAR)
+    u=ts(1.5); f=f0+(f1-f0)*np.sin(u/1.5*np.pi/2)**2+6*np.sin(2*np.pi*4.5*u); ph=2*np.pi*np.cumsum(f)/SR; add((np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph))*np.sin(np.pi*u/1.5)**1.2*g,21.05*BAR+o,.1)
+t=ts(1.5); e=np.minimum(1,t/.12)*np.exp(-np.maximum(0,t-.5)*4); f=95-30*t; ph=2*np.pi*np.cumsum(f*(1+.05*rng.standard_normal(len(t)).cumsum()/np.sqrt(len(t))))/SR; add(np.tanh(3*(np.sin(ph)+.6*np.sin(2.02*ph)+.5*F(rng.standard_normal(len(t)),[120,900],'band')*(1+np.sin(2*np.pi*27*t))))*e*.11,22.08*BAR,-.2)   # dragon
+add(whoosh(1.5,.45,.22,180,1900),22.24*BAR,np.linspace(-.3,.6,int(1.5*SR)))
+add(whoosh(3.8,3.3,.13,140,3000),31.4*BAR)
 # ---- hall + master ----
 def ir(sec,sd): r=np.random.default_rng(sd); t=ts(sec); x=r.standard_normal(len(t))*np.exp(-t*6.9/sec); x=F(x,6000,'low')*.55+F(x,1700,'low')*.6; x[:int(.022*SR)]=0; return x/np.sqrt((x**2).sum())
 def conv(x,h): k=1<<int(np.ceil(np.log2(len(x)+len(h)))); return np.fft.irfft(np.fft.rfft(x,k)*np.fft.rfft(h,k),k)[:len(x)]
@@ -130,8 +130,8 @@ f=int(1.7*SR); y[:,-f:]*=np.linspace(1,0,f)**1.5
 # glue compressor (slow), then soft limit
 p=np.sqrt(F((y**2).mean(0),3,'low',1).clip(1e-9)); gr=np.minimum(1,(p/.085)**-.22); y*=gr; y=y-.5*F(y,150,'low',1)+.85*F(y,3200,'high',1); y/=np.percentile(abs(y),99.97)*1.12; y=np.tanh(y)*.9
 wave_=wave.open('score.wav','wb'); wave_.setnchannels(2); wave_.setsampwidth(2); wave_.setframerate(SR); wave_.writeframes((y.T*32767).astype('<i2').tobytes()); wave_.close()
-print('rms/bar',' '.join(f"{b}:{20*np.log10(np.sqrt((y[:,int(b*BAR*SR):int((b+1)*BAR*SR)]**2).mean())+1e-9):.0f}" for b in range(35)))
+print('rms/bar',' '.join(f"{b}:{20*np.log10(np.sqrt((y[:,int(b*BAR*SR):int((b+1)*BAR*SR)]**2).mean())+1e-9):.0f}" for b in range(36)))
 
 X=abs(np.fft.rfft(y.mean(0)))**2; fr=np.fft.rfftfreq(N,1/SR); print('octaves dB',' '.join(f"{int(f)}:{10*np.log10(X[(fr>=f)&(fr<2*f)].sum()/X.sum()):.0f}" for f in (31,62,125,250,500,1000,2000,4000,8000)))
 def chroma(b,d=1): z=y.mean(0)[int(b*BAR*SR):int((b+d)*BAR*SR)]; Z=abs(np.fft.rfft(z*np.hanning(len(z))))**2; q=np.fft.rfftfreq(len(z),1/SR); k=(q>110)&(q<1200); pc=np.round(12*np.log2(q[k]/440)+69).astype(int)%12; c=np.bincount(pc,Z[k],12); return ' '.join('C C# D Eb E F F# G Ab A Bb B'.split()[i] for i in np.argsort(-c)[:4])
-for b in (0,2,3,8,17,22,27,30,32,34): print(b,H[b],'->',chroma(b))
+for b in (0,2,3,8,12,18,23,28,31,33,35): print(b,H[b],'->',chroma(b))

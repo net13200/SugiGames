@@ -9,7 +9,7 @@
   const skip = document.getElementById("intro-skip");
   const sound = document.getElementById("intro-sound");
   const replay = document.getElementById("trailer-btn");
-  const KEY = "sugigames-intro-seen-2"; // bump the number when a new trailer should play once for everyone
+  const KEY = "sugigames-intro-seen-3"; // bump the number when a new trailer should play once for everyone
   let skipTimer = 0;
 
   function seen() {
