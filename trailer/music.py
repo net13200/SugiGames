@@ -1,7 +1,8 @@
 # Original score + sound design for the flight. Orchestra: FluidR3 GM samples (MIT licence) played by FluidSynth; effects synthesized.
 import json, subprocess, wave, random, numpy as np, mido
 from scipy.signal import butter, sosfilt
-P=json.load(open('plan.json')); BAR=P['bar']; E8=BAR/6; HIT=P['hit']; DUR=P['end']*BAR; SR=44100; random.seed(5); rng=np.random.default_rng(5)
+import clock
+P=json.load(open('plan.json')); BAR=P['bar']; E8=BAR/6; N_=clock.counts(P); BM=clock.bars(N_); AT=lambda b:(b+clock.shift(N_,b))*BAR; DUR=AT(clock.END); SR=44100; random.seed(5); rng=np.random.default_rng(5)
 NN={'C':0,'C#':1,'D':2,'Eb':3,'E':4,'F':5,'F#':6,'G':7,'Ab':8,'A':9,'Bb':10,'B':11}
 def m(s): return NN[s[:-1]]+12*(int(s[-1])+1)
 # channel: (program, pan, volume)
@@ -23,13 +24,14 @@ M={2:'F4 3 C5 3',3:'D5 2 C5 1 G4 3',4:'A4 2 F4 1 A4 3',5:'D5 3 Bb4 2 A4 1',6:'C5
  15:'D4 3 A4 3',16:'G4 2 E4 1 G4 3',17:'F4 2 G4 1 A4 1 F4 2',18:'E4 3 C#4 3',19:'D4 2 F4 1 A4 3',20:'Bb4 3 G4 3',21:'A4 3 C#5 3',
  22:'D5 3 A5 3',23:'Bb5 2 A5 1 G5 1 F5 2',24:'C6 3 A5 2 F5 1',25:'G5 4 E5 2',26:'Bb5 2 A5 1 G5 3',27:'E5 3 A5 3',
  28:'D5 3 A5 3',29:'B5 2 A5 1 E5 3',30:'F#5 2 B5 1 D6 3',31:'D6 2 B5 1 G5 3',32:'E5 2 A5 1 C#6 3',33:'D6 6',34:'B5 3 A5 3',35:'F#5 6'}
+# bars are numbered as in the story (clock.py); an extra app plays one more bar of its land's own tune
 def mel(b,ins,oct=0,v=90,early=0,leg=1.02):
-    t=b*BAR; k=M[b].split()
+    t=T0; k=M[b].split()
     for i in range(0,len(k),2): d=int(k[i+1])*E8; note(ins,m(k[i])+12*oct,t,d*leg,v,early); t+=d
 def land(b): return -1 if b<2 else 0 if b<8 else 1 if b<15 else 2 if b<22 else 3 if b<28 else 4 if b<33 else 5
-titles={l['titleBar']:i for i,l in enumerate(P['lands'])}; stat={l['titleBar']+1+k for l in P['lands'] for k in range(len(l['apps']))}; sweeps={7,14,21,27}
-for b,h in enumerate(H):
-    t=b*BAR; c=[m(x) for x in CD[h]]; L=land(b); up=[x+12 for x in c[2:]]
+titles={t:i for i,t in enumerate(clock.TITLE)}; stat={t+1+k for t,n in zip(clock.TITLE,clock.APPS) for k in range(n)}; sweeps={7,14,21,27}
+for rl,b in enumerate(BM):
+    h=H[b]; t=T0=rl*BAR; c=[m(x) for x in CD[h]]; L=land(b); up=[x+12 for x in c[2:]]
     if L==-1:
         if b==0: note('bass',m('D2'),0,2*BAR,70); note('cello',m('A2'),0,2*BAR,55); [note('ooh',m(x),.1,2*BAR-.2,58) for x in ('D3','A3','D4')]; cc('ooh',0,2*BAR,60,127); note('trem',m('A4'),.4,2*BAR-.5,34); note('trem',m('D5'),1.2,2*BAR-1.3,34)
         for i,(p,at,d) in enumerate([('A3',2,1),('D4',3,5),('A3',8,1),('D4',9,1),('A4',10,2)]): note('horn',m(p),at*E8,d*E8*1.05,70+i*5,.04)
@@ -108,18 +110,18 @@ fx=np.zeros_like(mix); ts=lambda d:np.arange(int(d*SR))/SR
 def add(x,t,pan=0.):
     i=int(t*SR); i=max(0,i); n=min(len(x),fx.shape[1]-i); p=np.asarray(pan)*np.ones(len(x)); fx[0,i:i+n]+=(x*np.sqrt((1-p)/2))[:n]; fx[1,i:i+n]+=(x*np.sqrt((1+p)/2))[:n]
 def whoosh(d,pk,g,lo=250,hi=2400): t=ts(d); e=np.where(t<pk,(t/pk)**2.2,np.exp(-(t-pk)*5/(d-pk))); n=rng.standard_normal(len(t)); return (F(n,[lo,lo*3],'band')*(1-e*.5)+F(n,[lo*2,hi],'band')*e)*e*g
-for l in P['lands']:
-    tb=l['titleBar']*BAR
+for l,tb in zip(P['lands'],clock.TITLE):
+    tb=AT(tb)
     t=ts(2.6); add(F(rng.standard_normal(len(t)),110,'low')*np.sin(np.pi*np.minimum(1,t/2.6))**1.5*.9,tb-.7)          # land rising
     add(whoosh(1.1,.5,.10),tb+.9*BAR-.45)
     for k in range(len(l['apps'])): t0=tb+(k+1.93)*BAR; s=-1 if k%2 else 1; x=whoosh(.95,.42,.085); add(x,t0-.42,np.linspace(.2*s,.9*s,len(x)))
-for b in sweeps: add(whoosh(2.4,1.0,.12,160,1500),b*BAR-.2)
+for b in sweeps: add(whoosh(2.4,1.0,.12,160,1500),AT(b)-.2)
 t=ts(2.6)                                                                                                             # whale song
 for f0,f1,o,g in ((150,235,0,.07),(230,170,.55,.06),(300,420,1.0,.035)):
-    u=ts(1.5); f=f0+(f1-f0)*np.sin(u/1.5*np.pi/2)**2+6*np.sin(2*np.pi*4.5*u); ph=2*np.pi*np.cumsum(f)/SR; add((np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph))*np.sin(np.pi*u/1.5)**1.2*g,21.05*BAR+o,.1)
-t=ts(1.5); e=np.minimum(1,t/.12)*np.exp(-np.maximum(0,t-.5)*4); f=95-30*t; ph=2*np.pi*np.cumsum(f*(1+.05*rng.standard_normal(len(t)).cumsum()/np.sqrt(len(t))))/SR; add(np.tanh(3*(np.sin(ph)+.6*np.sin(2.02*ph)+.5*F(rng.standard_normal(len(t)),[120,900],'band')*(1+np.sin(2*np.pi*27*t))))*e*.11,22.08*BAR,-.2)   # dragon
-add(whoosh(1.5,.45,.22,180,1900),22.24*BAR,np.linspace(-.3,.6,int(1.5*SR)))
-add(whoosh(3.8,3.3,.13,140,3000),31.4*BAR)
+    u=ts(1.5); f=f0+(f1-f0)*np.sin(u/1.5*np.pi/2)**2+6*np.sin(2*np.pi*4.5*u); ph=2*np.pi*np.cumsum(f)/SR; add((np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph))*np.sin(np.pi*u/1.5)**1.2*g,AT(21.05)+o,.1)
+t=ts(1.5); e=np.minimum(1,t/.12)*np.exp(-np.maximum(0,t-.5)*4); f=95-30*t; ph=2*np.pi*np.cumsum(f*(1+.05*rng.standard_normal(len(t)).cumsum()/np.sqrt(len(t))))/SR; add(np.tanh(3*(np.sin(ph)+.6*np.sin(2.02*ph)+.5*F(rng.standard_normal(len(t)),[120,900],'band')*(1+np.sin(2*np.pi*27*t))))*e*.11,AT(22.08),-.2)   # dragon
+add(whoosh(1.5,.45,.22,180,1900),AT(22.24),np.linspace(-.3,.6,int(1.5*SR)))
+add(whoosh(3.8,3.3,.13,140,3000),AT(31.4))
 # ---- hall + master ----
 def ir(sec,sd): r=np.random.default_rng(sd); t=ts(sec); x=r.standard_normal(len(t))*np.exp(-t*6.9/sec); x=F(x,6000,'low')*.55+F(x,1700,'low')*.6; x[:int(.022*SR)]=0; return x/np.sqrt((x**2).sum())
 def conv(x,h): k=1<<int(np.ceil(np.log2(len(x)+len(h)))); return np.fft.irfft(np.fft.rfft(x,k)*np.fft.rfft(h,k),k)[:len(x)]
@@ -130,8 +132,8 @@ f=int(1.7*SR); y[:,-f:]*=np.linspace(1,0,f)**1.5
 # glue compressor (slow), then soft limit
 p=np.sqrt(F((y**2).mean(0),3,'low',1).clip(1e-9)); gr=np.minimum(1,(p/.085)**-.22); y*=gr; y=y-.5*F(y,150,'low',1)+.85*F(y,3200,'high',1); y/=np.percentile(abs(y),99.97)*1.12; y=np.tanh(y)*.9
 wave_=wave.open('score.wav','wb'); wave_.setnchannels(2); wave_.setsampwidth(2); wave_.setframerate(SR); wave_.writeframes((y.T*32767).astype('<i2').tobytes()); wave_.close()
-print('rms/bar',' '.join(f"{b}:{20*np.log10(np.sqrt((y[:,int(b*BAR*SR):int((b+1)*BAR*SR)]**2).mean())+1e-9):.0f}" for b in range(36)))
+print('rms/bar',' '.join(f"{b}:{20*np.log10(np.sqrt((y[:,int(b*BAR*SR):int((b+1)*BAR*SR)]**2).mean())+1e-9):.0f}" for b in range(len(BM))))
 
 X=abs(np.fft.rfft(y.mean(0)))**2; fr=np.fft.rfftfreq(N,1/SR); print('octaves dB',' '.join(f"{int(f)}:{10*np.log10(X[(fr>=f)&(fr<2*f)].sum()/X.sum()):.0f}" for f in (31,62,125,250,500,1000,2000,4000,8000)))
 def chroma(b,d=1): z=y.mean(0)[int(b*BAR*SR):int((b+d)*BAR*SR)]; Z=abs(np.fft.rfft(z*np.hanning(len(z))))**2; q=np.fft.rfftfreq(len(z),1/SR); k=(q>110)&(q<1200); pc=np.round(12*np.log2(q[k]/440)+69).astype(int)%12; c=np.bincount(pc,Z[k],12); return ' '.join('C C# D Eb E F F# G Ab A Bb B'.split()[i] for i in np.argsort(-c)[:4])
-for b in (0,2,3,8,12,18,23,28,31,33,35): print(b,H[b],'->',chroma(b))
+for b in range(0,len(BM),3): print(b,H[BM[b]],'->',chroma(b))
