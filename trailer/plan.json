@@ -11,7 +11,7 @@
     ["infinity", 9.3, "אינסוף", "einsof", "Math you can see and touch"],
     ["heshbon", 15.0, "חשבון", "heshbon", "Carrying and borrowing, step by step"],
     ["secret-word", 27.4, "המילה הסודית", "secret-word", "Guess, spell, open the treasure"],
-    ["dragon-dungeon", 18.0, "מבוך הדרקון", "dragon-dungeon", "Riddles wake a sleeping castle"]]},
+    ["dragon-dungeon", 17.9, "מבוך הדרקון", "dragon-dungeon", "Riddles wake a sleeping castle"]]},
   {"key": "puzzles", "title": "Into the labyrinth", "label": "Puzzles & strategy", "acc": "#8fa0ff", "titleBar": 15, "apps": [
     ["sugi-chess", 28.6, "Sugi Chess", "sugi-chess", "Friendly chess and legendary riddles"],
     ["six-sided-knight", 3.4, "Six Sided Knight", "six-sided-knight", "You're the die. Roll wisely."],
