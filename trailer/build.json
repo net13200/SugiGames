@@ -1,0 +1,28 @@
+{
+ "parts": {
+  "little": {
+   "sig": "4b3abbbf9c017804",
+   "frames": 441
+  },
+  "school": {
+   "sig": "9306b07b66ee1c96",
+   "frames": 417
+  },
+  "puzzles": {
+   "sig": "4c2c6d6b39cef9ff",
+   "frames": 423
+  },
+  "night": {
+   "sig": "e1802d611d54adcb",
+   "frames": 360
+  },
+  "travel": {
+   "sig": "f72394d99eba7b6b",
+   "frames": 294
+  },
+  "finale": {
+   "sig": "2644359b00f89c3e",
+   "frames": 270
+  }
+ }
+}
