@@ -301,47 +301,6 @@ html { scroll-behavior: smooth; }
   .card img { width: 60px; height: 60px; border-radius: 16px; }
 }
 
-/* ---------- Splash / loading animation ---------- */
-
-#splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: linear-gradient(160deg, #fef6e4 0%, #e7f6f2 100%);
-  cursor: pointer;
-  transition: opacity 0.5s ease;
-}
-#splash.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-#kanji-svg {
-  filter: drop-shadow(0 6px 14px rgba(90, 60, 130, 0.18));
-}
-#brush-tip {
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.95));
-}
-
-#splash-word {
-  font-family: "Baloo 2", "Comic Sans MS", system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 1.6rem;
-  letter-spacing: 0.02em;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-#splash-word.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Baloo 2 draws ō with its macron over the next letter; borrow the system font for that one glyph. */
 .glyph-fix { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
