@@ -1,14 +1,13 @@
 (() => {
   "use strict";
 
-  // First visit: the trailer plays full screen in place of the splash. It starts muted (browsers block autoplay
+  // First visit: the trailer plays full screen. This script sits above the page, so the page never shows first. It starts muted (browsers block autoplay
   // with sound), with a "Tap for sound" button; Skip appears after 3 seconds. "▶ Trailer" in the header replays it.
   const intro = document.getElementById("intro");
   if (!intro) return;
   const video = document.getElementById("intro-video");
   const skip = document.getElementById("intro-skip");
   const sound = document.getElementById("intro-sound");
-  const replay = document.getElementById("trailer-btn");
   const KEY = "sugigames-intro-seen-7"; // bump the number when a new trailer should play once for everyone
   let skipTimer = 0;
 
@@ -73,14 +72,11 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !intro.hidden && skip.classList.contains("is-visible")) close();
   });
-  if (replay) replay.addEventListener("click", () => open(true));
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#trailer-btn")) open(true);
+  });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
-  if (!seen() && !reduceMotion && !saveData) {
-    // The trailer ends on the same painted logo, so it replaces the splash this time.
-    const splash = document.getElementById("splash");
-    if (splash) splash.remove();
-    open(false);
-  }
+  if (!seen() && !reduceMotion && !saveData) open(false);
 })();

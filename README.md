@@ -2,7 +2,7 @@
 
 The home page for the Sugi family of games, sharing the "Sugi" (杉, Japanese for cedar) brand mark with [SugiPaint](https://github.com/net13200/SugiPaint).
 
-It opens with the kanji-painting splash animation, then shows a portal with every game, grouped into five categories:
+It opens with a short trailer on the first visit, then shows a portal with every game, grouped into five categories:
 
 - **For little ones** (ages 3–5): SugiPaint, Tune Town, אחת שתיים שלוש, קטנטנים
 - **School skills** (grades 1–2): אלף, אינסוף, חשבון, המילה הסודית, מבוך הדרקון (a 3D dungeon that opens by thinking)

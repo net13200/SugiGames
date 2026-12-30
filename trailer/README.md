@@ -26,3 +26,4 @@ Nothing else moves by hand: stops spread along the island, gates find a gap betw
 - `render.js`: renders a range of frames.
 
 To look at single frames: `python3 build.py prep`, serve `.work` with `python3 -m http.server`, and call `await window.frame(n)` in the page (`?o=p` portrait, `?o=l` landscape).
+- `stills.js`: the portal's land pictures. Run it from the WORK folder of `build.py` (it needs the same fonts, clips and node_modules): `node stills.js out [name ...]`.
