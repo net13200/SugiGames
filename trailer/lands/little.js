@@ -1,7 +1,7 @@
 // First steps: a toy island at sunrise. Metres along the island, metres to the side (+ is right).
 export default {
   si: 0, rev: false, stops: [37, 71, 105, 139], maxStop: 143, lines: ['First', 'steps'],
-  grass: ['#f0b850', '#ffd070', '#e0a045', '#ffe59a'], drift: null,
+  road: 'sand', grass: ['#f0b850', '#ffd070', '#e0a045', '#ffe59a'], drift: null,
   trees: (P) => [[P.leafy('#e8862f', '#ffc061', 21), 4, 'big'], [P.leafy('#cf5f33', '#f59a4e', 22), 3, 'big'], [P.leafy('#f0a83a', '#ffd97a', 23), 3, 'big'], [P.flower('#ff5e8a'), 8], [P.flower('#fff6e0'), 7], [P.flower('#ffd83c'), 5], [P.rock('#b98f72'), 1.2, 'rock']],
   build({ P, lm, gB, TOY, BOW, bubbles }) {
     const L = 0, toy = { mat: TOY };
