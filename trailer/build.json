@@ -1,27 +1,27 @@
 {
  "parts": {
   "little": {
-   "sig": "b8d1572f0edf7737",
+   "sig": "c6175dd3b85b698f",
    "frames": 441
   },
   "school": {
-   "sig": "b7eaf036636992c5",
+   "sig": "f98e37f79e10e2cc",
    "frames": 417
   },
   "puzzles": {
-   "sig": "afeed48dcdc1b77c",
+   "sig": "7dbeb3411865d267",
    "frames": 423
   },
   "night": {
-   "sig": "3c39d277980e6db3",
+   "sig": "d2a1a925426ea63e",
    "frames": 360
   },
   "travel": {
-   "sig": "e8cd7f15c2a90e21",
+   "sig": "2c2797957eec7a07",
    "frames": 294
   },
   "finale": {
-   "sig": "1dfed934fd068e9d",
+   "sig": "7e2e388f3f1f893b",
    "frames": 270
   }
  }
