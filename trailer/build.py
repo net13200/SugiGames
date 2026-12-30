@@ -20,7 +20,7 @@ import clock
 HERE = Path(__file__).resolve().parent; REPO = HERE.parent; WORK = Path(os.environ.get('WORK', HERE / '.work'))
 PLAN = json.loads((HERE / 'plan.json').read_text()); FPS = PLAN['fps']; COUNTS = clock.counts(PLAN)
 NAMES = [l['key'] for l in PLAN['lands']] + ['finale']; RANGES = clock.sections(COUNTS)
-SCENE = ['engine.js', 'props.js', 'clock.js', 'index.html', 'traveller.js']; SHAPES = {'p': 'portrait', 'l': 'landscape'}
+SCENE = ['engine.js', 'props.js', 'clock.js', 'index.html', 'traveller.js', 'creatures.js', 'world.js']; SHAPES = {'p': 'portrait', 'l': 'landscape'}
 X264 = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-x264-params', 'open-gop=0:keyint=150', '-video_track_timescale', '15360']
 run = lambda *a, **k: subprocess.run([str(x) for x in a], check=True, **k)
 sha = lambda *parts: hashlib.sha256(b'\0'.join(p.read_bytes() if isinstance(p, Path) else p.encode() for p in parts)).hexdigest()[:16]
