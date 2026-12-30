@@ -1,7 +1,7 @@
 // Gather your party: a night camp under the moon, with a castle, campfires and a dragon (its flight is in engine.js).
 export default {
   si: 5, rev: false, stops: [37, 72, 107, 142], maxStop: 145, lines: ['Gather', 'your party'],
-  grass: ['#46b36a', '#5cc47a', '#8fcf6a'], drift: null,
+  road: 'cobbles', grass: ['#46b36a', '#5cc47a', '#8fcf6a'], drift: null,
   trees: (P) => [[P.fir('#2fae64', '#5fd08a', 3), 7, 'big'], [P.fir('#278f56', '#48b878', 8), 4, 'big'], [P.rock('#9db5ab'), 2, 'rock']],
   build({ P, THREE, lm, LM, LAMPS, CLOTH, flame }) {
     const L = 3;

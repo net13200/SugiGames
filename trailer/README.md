@@ -20,8 +20,8 @@ Nothing else moves by hand: stops spread along the island, gates find a gap betw
 
 ## Files
 - `plan.json`: the lands, their apps and taglines.
-- `lands/*.js`: one file per island: its scenery, trees, grass colours and usual stops (metres along the island). Changing one re-renders that land only; neighbours may still show its old scenery in the distance, so use `--all` after a big change.
-- `engine.js`: terrain, camera flight, light, time of day, creatures, titles, final reveal. `props.js`: the low-poly models. Changing these marks every part as changed; if the change does not affect the existing pictures, `python3 build.py accept`.
+- `lands/*.js`: one file per island: its scenery, trees, grass colours, kind of road (`sand`, `lane`, `slabs`, `cobbles` or `gravel`, drawn in `ROADF` in `engine.js`) and usual stops (metres along the island). Changing one re-renders that land only; neighbours may still show its old scenery in the distance, so use `--all` after a big change.
+- `engine.js`: terrain, camera flight, light, time of day, creatures, titles, final reveal. `props.js`: the low-poly models. `traveller.js`: the person walking the road, with one outfit per land in `OUTFITS`. Changing these marks every part as changed; if the change does not affect the existing pictures, `python3 build.py accept`.
 - `music.py`: the original score and sound effects, played with the FluidR3 GM orchestral samples (MIT licence). An extra app plays one more bar of its land's tune.
 - `render.js`: renders a range of frames.
 

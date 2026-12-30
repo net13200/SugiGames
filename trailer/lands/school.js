@@ -2,7 +2,7 @@
 const HE = /[א-ת]/;
 export default {
   si: 1, rev: false, stops: [42, 84, 146, 194, 240], maxStop: 248, lines: ['The learning', 'road'],
-  grass: ['#eeaa48', '#fdc560', '#d89040', '#ffdc88'], drift: { from: 8.3, to: 14.2, colors: ['#e8862f', '#d1502f', '#f3b53f', '#b8622f'], n: 150, s: .30, fall: 1.5, wind: 2.2 },
+  road: 'lane', grass: ['#eeaa48', '#fdc560', '#d89040', '#ffdc88'], drift: { from: 8.3, to: 14.2, colors: ['#e8862f', '#d1502f', '#f3b53f', '#b8622f'], n: 150, s: .30, fall: 1.5, wind: 2.2 },
   trees: (P) => [[P.fir('#b8622f', '#ec9a4d', 11), 5, 'big'], [P.fir('#a5502f', '#d67a42', 12), 4, 'big'], [P.leafy('#d1702c', '#ffb556', 24), 3, 'big'], [P.leafy('#c24a2c', '#ee8a45', 25), 2, 'big'], [P.rock('#b98f72'), 1.5, 'rock'], [P.flower('#ffd83c'), 3], [P.flower('#fff6e0'), 3]],
   trees2: (P) => [[P.fir('#b8622f', '#ec9a4d', 13), 6, 'big'], [P.fir('#a5502f', '#d67a42', 14), 6, 'big']], // the two side strokes
   build({ P, lm, gB, gH, TOY, MAT0, LM }) {
