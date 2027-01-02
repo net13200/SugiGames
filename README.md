@@ -10,6 +10,8 @@ It opens with a short trailer on the first visit, then shows a portal with every
 - **Game night**: Commander Tracker (web app, plus an Android APK from its latest GitHub release), Kingdom Ledger (a Kingdom Legacy: Feudal Kingdom companion), Avalon (the hidden-role party game, one phone per player), Apocalypse Dragon Trainer (rules lessons and quizzes for the Mage Knight expansion)
 - **Travel tools**: ryōgae 両替 (currency converter for NIS, USD, EUR, GBP, SGD, THB, KRW and JPY, with live camera price reading), SugiTalk 話 (live Japanese → English transcript and spoken translation)
 
+The footer links to the sister site, [Sugi Productions](https://net13200.github.io/Sugi-Productions/), which shows the trailers and films.
+
 The home-screen icons (`icon-*.png`, `apple-touch-icon.png`) are the 杉 mark only, rendered from `icon.svg` and `icon-maskable.svg`.
 
 Game icons are copied into `icons/` so the portal doesn't depend on the other sites. To add a game, copy its 192px icon there and add a card to the matching section in `index.html`.
