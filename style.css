@@ -478,3 +478,27 @@ html.intro-open { overflow: hidden; }
 }
 .trailer-btn:hover { transform: translateY(-2px); }
 .trailer-btn:active { transform: scale(0.96); }
+
+/* ---------- Link to Sugi Productions, in its own night-at-the-cinema colors ---------- */
+.sister {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 440px;
+  margin: 0 auto 28px;
+  padding: 14px 20px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #1a0f30, #4b2a45);
+  color: #fff1d8;
+  text-align: left;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: transform 0.15s ease;
+}
+.sister img { flex: none; }
+.sister-text { flex: 1; }
+.sister strong { display: block; font-size: 1.3rem; font-weight: 800; }
+.sister-go { color: #f3b27c; font-size: 1.5rem; font-weight: 800; }
+.sister:hover { transform: translateY(-2px); }
+.sister:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sister, .sister:hover { transition: none; transform: none; } }
